@@ -83,7 +83,7 @@ src/
 
 ## Trade-offs
 
-- The app is intentionally desktop-first and sets a minimum body width to preserve the operational dashboard layout.
-- Overlap and occupancy calculations favor correctness and readability over premature indexing. With 201 bookings and a 35–42 day grid, the current memoized approach is well within performance bounds.
-- Cancelled bookings are visible in filtered detail views when selected by filters, but they are always excluded from occupancy heatmap counts.
-- The sidebar provides navigation context for a multi-page SPA direction but currently serves the single-page dashboard scope of this assignment.
+- I went desktop-first on purpose — this is an operations dashboard, and front-desk teams are on wide screens all day. Adding a `min-width` felt more honest than a half-baked responsive layout.
+- For occupancy math, I kept it simple: loop through bookings for each visible day. With ~200 bookings and a 35–42 cell grid, there's no real performance concern, and the logic stays easy to follow. If the dataset grew to thousands, I'd pre-index bookings by date key — but that felt like premature optimization here.
+- Cancelled bookings don't count toward heatmap occupancy (that would mislead the front desk), but they still show up in the detail panel when matched by filters, so you can still track them.
+- The sidebar hints at a bigger multi-page app (rooms, guests, reports), but right now only the dashboard view is wired up. I included it because it makes the UI feel more like a real product, but I want to be upfront that the other nav items are aspirational, not functional.
